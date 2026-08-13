@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & DS Hackathon — Team Formation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#15213A; --navy-2:#1F3358; --navy-soft:#EDF0F6;
+  --amber:#E8A33D; --amber-deep:#8A5A12; --amber-soft:#FBEED9;
+  --coral:#D9614F; --coral-deep:#7A2A1E; --coral-soft:#FBE6E2;
+  --teal:#2F9E82; --teal-deep:#155941; --teal-soft:#E1F3EC;
+  --bg:#F5F4EF; --card:#FFFFFF; --border:#E3E1D8;
+  --text:#191A17; --text-muted:#6B6A62; --text-faint:#9A988D;
+  --radius:12px;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;}
+button{font-family:inherit;cursor:pointer;}
+input,select{font-family:inherit;}
+.app{max-width:1040px;margin:0 auto;padding:0 20px 60px;}
+.topbar{background:var(--navy);color:#fff;padding:18px 20px;margin-bottom:24px;}
+.topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.brand{display:flex;flex-direction:column;line-height:1.2;}
+.brand .eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-weight:600;}
+.brand h1{font-size:19px;margin:2px 0 0;font-weight:600;}
+.user-chip{display:flex;align-items:center;gap:10px;font-size:13px;}
+.user-chip .status{background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;}
+.user-chip button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;}
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tab{padding:10px 14px;border:none;background:none;font-size:14px;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;position:relative;}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.badge-count{background:var(--coral);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;margin-left:6px;font-weight:700;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.center-box{max-width:400px;margin:80px auto;text-align:center;}
+.center-box h2{margin-bottom:6px;}
+.center-box p{color:var(--text-muted);font-size:14px;margin-top:0;}
+.field{margin-bottom:14px;text-align:left;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff;color:var(--text);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:8px;border:none;font-weight:600;font-size:14px;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:disabled{background:#C7C5BB;cursor:not-allowed;}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text);}
+.btn-danger{background:var(--coral-soft);color:var(--coral-deep);}
+.btn-success{background:var(--teal-soft);color:var(--teal-deep);}
+.btn-sm{padding:6px 10px;font-size:12px;}
+.btn-block{width:100%;}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px;position:relative;}
+.ms-dropdown{position:relative;}
+.ms-trigger{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--text);}
+.ms-trigger.has-selection{border-color:var(--navy);color:var(--navy);font-weight:600;}
+.ms-trigger .chev{font-size:10px;color:var(--text-faint);}
+.ms-panel{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:260px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(21,33,58,.16);padding:8px;z-index:40;max-height:240px;overflow-y:auto;}
+.ms-option{display:flex;align-items:center;gap:8px;padding:7px 6px;font-size:13px;cursor:pointer;border-radius:6px;white-space:nowrap;}
+.ms-option:hover{background:var(--bg);}
+.ms-option input{margin:0;accent-color:var(--navy);}
+.ms-footer{display:flex;justify-content:space-between;padding-top:6px;margin-top:4px;border-top:1px solid var(--border);}
+.ms-footer button{font-size:12px;background:none;border:none;color:var(--navy-2);font-weight:600;padding:4px 6px;}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center;}
+.pill-toggle{border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;color:var(--text-muted);}
+.pill-toggle.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.result-count{font-size:13px;color:var(--text-muted);margin-bottom:10px;}
+.pcard{display:flex;flex-direction:column;gap:8px;}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.pname{font-weight:600;font-size:15px;}
+.preg{font-size:12px;color:var(--text-faint);}
+.tag{display:inline-block;background:var(--navy-soft);color:var(--navy-2);font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;margin:2px 4px 0 0;}
+.tag-role{background:var(--amber-soft);color:var(--amber-deep);}
+.status-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.status-available{background:var(--teal-soft);color:var(--teal-deep);}
+.status-team{background:var(--navy-soft);color:var(--navy-2);}
+.status-full{background:#EEEDE7;color:var(--text-faint);}
+.pcard-actions{display:flex;gap:8px;margin-top:4px;}
+.skills-line{font-size:12px;color:var(--text-muted);}
+.modal-bg{position:fixed;inset:0;background:rgba(21,33,58,.55);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:50;}
+.modal{background:#fff;border-radius:var(--radius);max-width:440px;width:100%;padding:22px;}
+.modal-close{float:right;background:none;border:none;font-size:20px;color:var(--text-faint);line-height:1;}
+.modal h3{margin:0 0 2px;}
+.detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.detail-row span:first-child{color:var(--text-muted);}
+.contact-lock{background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:10px;font-size:12px;color:var(--text-faint);text-align:center;margin-top:8px;}
+.req-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.req-item:last-child{border-bottom:none;}
+.req-who{font-weight:600;font-size:14px;}
+.req-sub{font-size:12px;color:var(--text-muted);}
+.timer{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--coral-deep);background:var(--coral-soft);border-radius:6px;padding:4px 9px;}
+.timer.calm{color:var(--amber-deep);background:var(--amber-soft);}
+.section-title{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin:26px 0 8px;}
+.section-title:first-child{margin-top:0;}
+.empty{color:var(--text-faint);font-size:13px;padding:18px 0;}
+.banner{border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.banner-warn{background:var(--coral-soft);color:var(--coral-deep);}
+.banner-ok{background:var(--teal-soft);color:var(--teal-deep);}
+.progress-track{background:var(--navy-soft);border-radius:999px;height:8px;overflow:hidden;margin:10px 0;}
+.progress-fill{background:var(--navy);height:100%;border-radius:999px;}
+.member-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.member-row:last-child{border-bottom:none;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px;}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+.stat-box .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;}
+.stat-box .lab{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;}
+textarea{min-height:140px;resize:vertical;}
+.helptext{font-size:12px;color:var(--text-faint);margin-top:4px;}
+.conn-banner{background:var(--coral-deep);color:#fff;text-align:center;font-size:12px;padding:6px;display:none;}
+.conn-banner.show{display:block;}
+</style>
+</head>
+<body>
+<div id="connBanner" class="conn-banner">Connecting to the database…</div>
+<div id="root"></div>
+
+<script type="module">
+/* ============================================================
+   FIREBASE SETUP — replace with your own project's config.
+   Get this from: Firebase Console > Project settings > General
+   > "Your apps" > Web app (</> icon) > SDK setup and configuration.
+   ============================================================ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc,
+  onSnapshot, runTransaction, writeBatch
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDtMQ6OgslZxwrY_CmWnfx5gstQjDOPEW8",
+  authDomain: "team-hackathon-a5ebd.firebaseapp.com",
+  projectId: "team-hackathon-a5ebd",
+  storageBucket: "team-hackathon-a5ebd.firebasestorage.app",
+  messagingSenderId: "907106111383",
+  appId: "1:907106111383:web:12f42a07c134581abcbed2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const studentsCol = () => collection(db, 'students');
+const teamsCol = () => collection(db, 'teams');
+const requestsCol = () => collection(db, 'requests');
+
+const REQUEST_WINDOW_MS = 10*60*1000;
+const ROLES = ["Team Leader","Developer","AI/ML Developer","Frontend Developer","Backend Developer","UI/UX Designer","Data Analyst","Presenter","Documentation","Open to Any Role"];
+
+let state = {
+  view: 'login',
+  loginInput: '',
+  loginPassword: '',
+  loginError: '',
+  currentUserId: null,
+  students: [],
+  teams: [],
+  requests: [],
+  loaded: false,
+  filters: { role:[], skill:[], aiTool:[], gender:[], year:[], hackathon:[], needsMyRole:false, search:'' },
+  openFilterDropdown: null,
+  profileModalId: null,
+  reqTab: 'incoming',
+  adminCsv: '',
+  adminMsg: '',
+  sheetUrl: '',
+  processingId: null
+};
+
+function seedStudents(){
+  const names = [
+    ["Callistus L","Male"],["Ananya R","Female"],["Karthik S","Male"],["Divya M","Female"],
+    ["Rahul V","Male"],["Sanjana K","Female"],["Arjun P","Male"],["Meera T","Female"],
+    ["Vishnu N","Male"],["Priya S","Female"],["Aditya R","Male"],["Nandini J","Female"],
+    ["Harish B","Male"],["Keerthana V","Female"],["Sathya M","Male"],["Lavanya P","Female"],
+    ["Gokul R","Male"],["Ishita D","Female"],["Naveen K","Male"],["Ramya S","Female"],
+    ["Yuvan T","Male"],["Pooja A","Female"],["Dinesh C","Male"],["Swathi R","Female"]
+  ];
+  const skillSets = [["Python","HTML/CSS"],["Java","SQL"],["Python","React"],["C++","Data Structures"],["Figma","HTML/CSS"],["Python","Machine Learning"],["Node.js","MongoDB"],["Excel","Power BI"]];
+  const aiSets = [["ChatGPT","Gemini"],["ChatGPT"],["Claude","ChatGPT"],["Gemini"],["None yet"]];
+  return names.map((n,i)=>({
+    id: "2116241801"+String(i+1).padStart(3,'0'),
+    name: n[0],
+    year: (i%4===0?"2nd year":i%3===0?"4th year":"3rd year"),
+    mobile: "9"+String(700000000+i*137).slice(0,9),
+    email: n[0].toLowerCase().replace(/ /g,'.')+"@rajalakshmi.edu.in",
+    gender: n[1],
+    hackathonCount: i%5===0?0:(i%3)+1,
+    skills: skillSets[i%skillSets.length],
+    aiTools: aiSets[i%aiSets.length],
+    rolePref: ROLES[i%ROLES.length],
+    teamId: null
+  }));
+}
+
+/* ---------- Firestore data layer ---------- */
+
+async function commitInChunks(items, addToBatch, chunkSize=400){
+  for(let i=0;i<items.length;i+=chunkSize){
+    const batch = writeBatch(db);
+    items.slice(i, i+chunkSize).forEach(item=>addToBatch(batch, item));
+    await batch.commit();
+  }
+}
+async function wipeCollection(colRef){
+  const snap = await getDocs(colRef);
+  await commitInChunks(snap.docs, (batch, d)=>batch.delete(d.ref));
+}
+
+async function loadAll(){
+  try{
+    const snap = await getDocs(studentsCol());
+    if(snap.empty){
+      const seeded = seedStudents();
+      await commitInChunks(seeded, (batch, s)=>{ const {id, ...rest} = s; batch.set(doc(db,'students',id), rest); });
+    }
+  }catch(e){
+    console.error('Initial load/seed failed', e);
+    document.getElementById('connBanner').textContent = 'Could not connect to the database. Check the Firebase config at the top of this file.';
+    document.getElementById('connBanner').classList.add('show');
+  }
+  startListeners();
+}
+
+function startListeners(){
+  onSnapshot(studentsCol(), snap=>{
+    state.students = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    state.loaded = true;
+    render();
+  }, err=>{ console.error(err); showConnError(); });
+  onSnapshot(teamsCol(), snap=>{
+    state.teams = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    render();
+  }, err=>{ console.error(err); showConnError(); });
+  onSnapshot(requestsCol(), snap=>{
+    state.requests = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    render();
+  }, err=>{ console.error(err); showConnError(); });
+}
+function showConnError(){
+  const b = document.getElementById('connBanner');
+  b.textContent = 'Lost connection to the database — check your internet connection.';
+  b.classList.add('show');
+  setTimeout(()=>b.classList.remove('show'), 5000);
+}
+
+let expiryBusy = false;
+async function expireStaleIfNeeded(){
+  if(expiryBusy) return;
+  const now = Date.now();
+  const stale = state.requests.filter(r=>r.status==='pending' && now-r.sentAt>REQUEST_WINDOW_MS);
+  if(!stale.length) return;
+  expiryBusy = true;
+  try{
+    await Promise.all(stale.map(r=>updateDoc(doc(db,'requests',r.id), {status:'expired'}).catch(()=>{})));
+  } finally { expiryBusy = false; }
+}
+
+function getStudent(id){ return state.students.find(s=>s.id===id); }
+function getTeam(id){ return state.teams.find(t=>t.id===id); }
+function teamOf(student){ return student.teamId ? getTeam(student.teamId) : null; }
+function teamSize(student){ const t=teamOf(student); return t ? t.memberIds.length : 1; }
+function teamHasFemale(team){ return team.memberIds.some(id=>{const s=getStudent(id); return s && s.gender==='Female';}); }
+function isFull(student){ const t=teamOf(student); return t && t.memberIds.length>=5; }
+function isLocked(team){ return team.memberIds.length>=5; }
+
+function pendingBetween(a,b){
+  return state.requests.find(r=>r.status==='pending' && ((r.fromId===a&&r.toId===b)||(r.fromId===b&&r.toId===a)));
+}
+function sameTeam(a,b){ return a.teamId && a.teamId===b.teamId; }
+
+function canRequest(me, other, opts={}){
+  if(me.id===other.id) return {ok:false,reason:''};
+  if(isFull(me)) return {ok:false, reason:'Your team is already full'};
+  if(isFull(other)) return {ok:false, reason:'Their team is already full'};
+  if(sameTeam(me,other)) return {ok:false, reason:'Already teammates'};
+  if(!opts.skipPendingCheck){
+    const existing = pendingBetween(me.id, other.id);
+    if(existing) return {ok:false, reason:'Request already pending'};
+  }
+  const combined = teamSize(me) + teamSize(other);
+  if(combined > 5) return {ok:false, reason:'Combined team would exceed 5'};
+  const myTeam = teamOf(me), otherTeam = teamOf(other);
+  if(combined===5){
+    const members = new Set([...(myTeam?myTeam.memberIds:[me.id]), ...(otherTeam?otherTeam.memberIds:[other.id])]);
+    const hasFemale = [...members].some(id=>{const s=getStudent(id); return s && s.gender==='Female';});
+    if(!hasFemale) return {ok:false, reason:'Needs 1 female member before reaching 5'};
+  }
+  return {ok:true, reason:''};
+}
+
+async function sendRequest(toId){
+  const me = getStudent(state.currentUserId);
+  const other = getStudent(toId);
+  const check = canRequest(me, other);
+  if(!check.ok){ alert(check.reason); return; }
+  const id = 'r'+Date.now()+Math.random().toString(36).slice(2,6);
+  try{
+    await setDoc(doc(db,'requests',id), { fromId:me.id, toId:other.id, sentAt:Date.now(), status:'pending' });
+  }catch(e){ console.error(e); alert('Could not send the request — check your connection and try again.'); }
+}
+async function cancelRequest(reqId){
+  try{ await updateDoc(doc(db,'requests',reqId), {status:'cancelled'}); }catch(e){ console.error(e); }
+}
+async function declineRequest(reqId){
+  try{ await updateDoc(doc(db,'requests',reqId), {status:'declined'}); }catch(e){ console.error(e); }
+}
+
+async function acceptRequest(reqId){
+  if(state.processingId) return;
+  state.processingId = reqId;
+  render();
+  const MAX_ATTEMPTS = 3;
+  let finalErrorMsg = null;
+  for(let attempt=1; attempt<=MAX_ATTEMPTS; attempt++){
+    try{
+      const resultMembers = await runTransaction(db, async (tx)=>{
+        const reqRef = doc(db,'requests',reqId);
+        const reqSnap = await tx.get(reqRef);
+        if(!reqSnap.exists() || reqSnap.data().status!=='pending') throw new Error('NOT_PENDING');
+        const rq = reqSnap.data();
+        if(Date.now()-rq.sentAt > REQUEST_WINDOW_MS){ tx.update(reqRef, {status:'expired'}); throw new Error('EXPIRED'); }
+
+        const aRef = doc(db,'students',rq.fromId), bRef = doc(db,'students',rq.toId);
+        const [aSnap, bSnap] = await Promise.all([tx.get(aRef), tx.get(bRef)]);
+        if(!aSnap.exists() || !bSnap.exists()) throw new Error('MISSING_STUDENT');
+        const a = {id:rq.fromId, ...aSnap.data()}, b = {id:rq.toId, ...bSnap.data()};
+
+        const teamARef = a.teamId ? doc(db,'teams',a.teamId) : null;
+        const teamBRef = b.teamId ? doc(db,'teams',b.teamId) : null;
+        const teamASnap = teamARef ? await tx.get(teamARef) : null;
+        const teamBSnap = teamBRef ? await tx.get(teamBRef) : null;
+        const teamA = (teamASnap && teamASnap.exists()) ? {id:a.teamId, ...teamASnap.data()} : null;
+        const teamB = (teamBSnap && teamBSnap.exists()) ? {id:b.teamId, ...teamBSnap.data()} : null;
+
+        const sizeA = teamA ? teamA.memberIds.length : 1;
+        const sizeB = teamB ? teamB.memberIds.length : 1;
+        if(a.id===b.id) throw new Error('SAME_PERSON');
+        if(teamA && teamB && teamA.id===teamB.id) throw new Error('ALREADY_TEAMMATES');
+        if(sizeA>=5) throw new Error('FULL_A');
+        if(sizeB>=5) throw new Error('FULL_B');
+        const combined = sizeA + sizeB;
+        if(combined>5) throw new Error('TOO_BIG');
+
+        const allMemberIds = [...new Set([...(teamA?teamA.memberIds:[a.id]), ...(teamB?teamB.memberIds:[b.id])])];
+        const remainingIds = allMemberIds.filter(id=>id!==a.id && id!==b.id);
+        const remainingSnaps = await Promise.all(remainingIds.map(id=>tx.get(doc(db,'students',id))));
+        const genders = [a.gender, b.gender, ...remainingSnaps.map(s=>s.exists()?s.data().gender:null)];
+        if(combined===5 && !genders.includes('Female')) throw new Error('NEEDS_FEMALE');
+
+        let teamRef, name, createdAt;
+        if(teamA && teamB){ teamRef = teamARef; name = teamA.name; createdAt = teamA.createdAt; tx.delete(teamBRef); }
+        else if(teamA){ teamRef = teamARef; name = teamA.name; createdAt = teamA.createdAt; }
+        else if(teamB){ teamRef = teamBRef; name = teamB.name; createdAt = teamB.createdAt; }
+        else { teamRef = doc(collection(db,'teams')); name = a.name.split(' ')[0]+"'s team"; createdAt = Date.now(); }
+
+        tx.set(teamRef, { name, memberIds: allMemberIds, createdAt });
+        allMemberIds.forEach(id=>tx.update(doc(db,'students',id), { teamId: teamRef.id }));
+        tx.update(reqRef, {status:'accepted'});
+        return allMemberIds;
+      });
+
+      if(resultMembers){
+        const toExpire = state.requests.filter(r=>r.status==='pending' && r.id!==reqId &&
+          (resultMembers.includes(r.fromId) || resultMembers.includes(r.toId)));
+        await Promise.all(toExpire.map(async r=>{
+          const f=getStudent(r.fromId), t2=getStudent(r.toId);
+          if(f && t2){ const c=canRequest(f,t2); if(!c.ok){ await updateDoc(doc(db,'requests',r.id), {status:'expired'}).catch(()=>{}); } }
+        }));
+      }
+      finalErrorMsg = null;
+      break;
+    } catch(err){
+      const msg = err && err.message;
+      const known = {
+        NOT_PENDING: 'This request is no longer pending — it may have just expired or been withdrawn.',
+        EXPIRED: null,
+        MISSING_STUDENT: 'Could not find one of the students involved.',
+        SAME_PERSON: null,
+        ALREADY_TEAMMATES: null,
+        FULL_A: 'One of the teams involved is already full.',
+        FULL_B: 'One of the teams involved is already full.',
+        TOO_BIG: 'Combined team would exceed 5 members.',
+        NEEDS_FEMALE: 'This team needs at least 1 female member before it can reach 5.'
+      };
+      if(msg in known){
+        // Business-rule rejection — retrying won't change the outcome, so stop here.
+        if(known[msg]) alert(known[msg]);
+        if(msg==='NEEDS_FEMALE') declineRequest(reqId);
+        finalErrorMsg = null;
+        break;
+      }
+      // Likely transient Firestore contention under load — retry silently before giving up.
+      console.error(`Accept attempt ${attempt} failed`, err);
+      finalErrorMsg = 'Could not process this request after a few tries — please wait a moment and tap Accept again.';
+      if(attempt < MAX_ATTEMPTS){
+        await new Promise(r=>setTimeout(r, 350*attempt));
+      }
+    }
+  }
+  if(finalErrorMsg) alert(finalErrorMsg);
+  state.processingId = null;
+  render();
+}
+
+/* ---------- CSV import / admin ---------- */
+
+function parseCsvLine(line){
+  const out=[]; let cur=''; let q=false;
+  for(let i=0;i<line.length;i++){ const c=line[i];
+    if(c==='"'){ q=!q; } else if(c===','&&!q){ out.push(cur.trim()); cur=''; } else { cur+=c; }
+  }
+  out.push(cur.trim()); return out;
+}
+function buildStudentsFromRows(rows){
+  if(!rows || rows.length<2) return null;
+  const headers = rows[0].map(h=>String(h||'').toLowerCase());
+  const idx = (keyword)=>headers.findIndex(h=>h.includes(keyword));
+  const iName=idx('full name'), iReg=idx('register'), iYear=idx('year'), iMobile=idx('mobile'),
+        iEmail=idx('college email'), iTech=idx('technolog'), iAi=idx('ai tool'), iRole=idx('role'),
+        iHack=idx('how many'), iGender=idx('gender');
+  const students = [];
+  for(let i=1;i<rows.length;i++){
+    const c = rows[i];
+    const reg = String(c[iReg]||'').trim();
+    if(!reg) continue;
+    const hackRaw = iHack>=0? String(c[iHack]||'') : '';
+    const hackNum = parseInt(hackRaw,10);
+    students.push({
+      id: reg,
+      name: iName>=0? String(c[iName]||'') : ('Student '+reg),
+      year: iYear>=0? String(c[iYear]||'') : '',
+      mobile: iMobile>=0? String(c[iMobile]||'') : '',
+      email: iEmail>=0? String(c[iEmail]||'') : '',
+      gender: iGender>=0? String(c[iGender]||'') : 'Unspecified',
+      hackathonCount: isNaN(hackNum)?0:hackNum,
+      skills: iTech>=0? String(c[iTech]||'').split(',').map(x=>x.trim()).filter(Boolean) : [],
+      aiTools: iAi>=0? String(c[iAi]||'').split(',').map(x=>x.trim()).filter(Boolean) : [],
+      rolePref: iRole>=0? String(c[iRole]||'') : 'Open to Any Role',
+      teamId: null
+    });
+  }
+  return students;
+}
+function parseCsv(text){
+  const lines = text.split(/\r?\n/).filter(l=>l.trim().length);
+  if(lines.length<2) return null;
+  return buildStudentsFromRows(lines.map(parseCsvLine));
+}
+async function commitImport(students){
+  state.adminMsg = 'Importing…'; render();
+  try{
+    await Promise.all([wipeCollection(studentsCol()), wipeCollection(teamsCol()), wipeCollection(requestsCol())]);
+    await commitInChunks(students, (batch,s)=>{ const {id,...rest}=s; batch.set(doc(db,'students',id), rest); });
+    state.adminMsg = `Imported ${students.length} students. Previous teams and requests were cleared.`;
+  }catch(e){
+    console.error(e);
+    state.adminMsg = 'Import failed — check your connection and Firestore rules, then try again.';
+  }
+  render();
+}
+async function importCsv(text){
+  const students = parseCsv(text);
+  if(!students){ state.adminMsg='Paste a header row plus at least one student row.'; render(); return; }
+  if(!students.length){ state.adminMsg='No valid rows found — check the Register Number column.'; render(); return; }
+  await commitImport(students);
+}
+function parseSheetUrl(url){
+  const idMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if(!idMatch) return null;
+  const gidMatch = url.match(/[#&?]gid=([0-9]+)/);
+  return { id: idMatch[1], gid: gidMatch ? gidMatch[1] : '0' };
+}
+function gvizTableToRows(json){
+  const cols = (json.table && json.table.cols || []).map(c=>(c.label||c.id||'').toString());
+  const rows = (json.table && json.table.rows || []).map(r=>(r.c||[]).map(cell=>{
+    if(!cell) return '';
+    if(cell.f!=null) return String(cell.f);
+    if(cell.v!=null) return String(cell.v);
+    return '';
+  }));
+  return [cols, ...rows];
+}
+function loadSheetViaJsonp(id, gid){
+  return new Promise((resolve, reject)=>{
+    const cbName = '__sheetCb_' + Date.now();
+    let script;
+    const timer = setTimeout(()=>{ cleanup(); reject(new Error('TIMEOUT')); }, 15000);
+    function cleanup(){
+      clearTimeout(timer);
+      delete window[cbName];
+      if(script && script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cbName] = (json)=>{ cleanup(); resolve(json); };
+    script = document.createElement('script');
+    script.src = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:${cbName}&gid=${gid}`;
+    script.onerror = ()=>{ cleanup(); reject(new Error('SCRIPT_ERROR')); };
+    document.body.appendChild(script);
+  });
+}
+async function importFromSheetLink(url){
+  const parsed = url ? parseSheetUrl(url.trim()) : null;
+  if(!parsed){
+    state.adminMsg = "That doesn't look like a Google Sheets link — copy the full URL from your browser's address bar while viewing the sheet.";
+    render(); return;
+  }
+  state.adminMsg = 'Fetching the sheet…'; render();
+  try{
+    const json = await loadSheetViaJsonp(parsed.id, parsed.gid);
+    const rows = gvizTableToRows(json);
+    const students = buildStudentsFromRows(rows);
+    if(!students){ state.adminMsg = 'The sheet looks empty, or this is the wrong tab — check the link and try again.'; render(); return; }
+    if(!students.length){ state.adminMsg='No valid rows found — check the Register Number column.'; render(); return; }
+    await commitImport(students);
+  }catch(e){
+    console.error(e);
+    if(String(e.message)==='TIMEOUT' || String(e.message)==='SCRIPT_ERROR'){
+      state.adminMsg = 'Could not read the sheet — open it, click Share, and set it to "Anyone with the link" (Viewer), then try again.';
+    } else {
+      state.adminMsg = 'Could not fetch the sheet directly. Paste the CSV manually below instead.';
+    }
+    render();
+  }
+}
+async function resetToDemoData(){
+  state.adminMsg = 'Resetting…'; render();
+  try{
+    await Promise.all([wipeCollection(studentsCol()), wipeCollection(teamsCol()), wipeCollection(requestsCol())]);
+    await commitInChunks(seedStudents(), (batch,s)=>{ const {id,...rest}=s; batch.set(doc(db,'students',id), rest); });
+    state.adminMsg = 'Reset to demo data.';
+  }catch(e){
+    console.error(e);
+    state.adminMsg = 'Reset failed — check your connection, then try again.';
+  }
+  render();
+}
+async function eraseAllData(){
+  const ok = confirm('This permanently deletes ALL student, team, and request data from Firestore. This cannot be undone. Continue?');
+  if(!ok) return;
+  state.adminMsg = 'Erasing…'; render();
+  try{
+    await Promise.all([wipeCollection(studentsCol()), wipeCollection(teamsCol()), wipeCollection(requestsCol())]);
+    state.adminMsg = 'All data erased. The database is now empty.';
+  }catch(e){
+    console.error(e);
+    state.adminMsg = 'Erase failed — check your connection and try again.';
+  }
+  render();
+}
+
+function csvEscape(val){
+  const s = String(val==null?'':val);
+  if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function teamsToCsv(){
+  const header = ['Team Name','Team Size','Status','Member Name','Register Number','Year','Role','Mobile','College Email','Gender'];
+  const rows = [header];
+  const sortedTeams = [...state.teams].sort((a,b)=>a.name.localeCompare(b.name));
+  sortedTeams.forEach(t=>{
+    const status = isLocked(t) ? 'Complete' : `Forming (${t.memberIds.length}/5)`;
+    t.memberIds.forEach(id=>{
+      const m = getStudent(id);
+      if(!m) return;
+      rows.push([t.name, t.memberIds.length, status, m.name, m.id, m.year, m.rolePref, m.mobile, m.email, m.gender]);
+    });
+  });
+  const unmatched = state.students.filter(s=>!s.teamId);
+  if(unmatched.length){
+    rows.push(['— Unmatched students —','','','','','','','','','']);
+    unmatched.forEach(m=>{
+      rows.push(['(none)', '', 'Unmatched', m.name, m.id, m.year, m.rolePref, m.mobile, m.email, m.gender]);
+    });
+  }
+  return rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
+}
+function downloadTeamsCsv(){
+  const csv = teamsToCsv();
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hackathon-teams-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Rendering (unchanged from the prototype) ---------- */
+
+function fmtTimer(sentAt){
+  const remain = REQUEST_WINDOW_MS - (Date.now()-sentAt);
+  if(remain<=0) return '00:00';
+  const m = Math.floor(remain/60000), s = Math.floor((remain%60000)/1000);
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function captureFocus(){
+  const a = document.activeElement;
+  if(!a || !a.id || a.id==='root') return null;
+  return { id:a.id, start:a.selectionStart, end:a.selectionEnd };
+}
+function restoreFocus(info){
+  if(!info) return;
+  const el = document.getElementById(info.id);
+  if(!el) return;
+  el.focus();
+  if(typeof info.start==='number' && typeof el.setSelectionRange==='function'){
+    try{ el.setSelectionRange(info.start, info.end); }catch(e){}
+  }
+}
+function render(){
+  const focusInfo = captureFocus();
+  const scrollY = window.scrollY;
+  renderInner();
+  restoreFocus(focusInfo);
+  window.scrollTo(0, scrollY);
+}
+function renderInner(){
+  const root = document.getElementById('root');
+  if(!state.loaded){ root.innerHTML = '<div class="center-box"><p>Loading…</p></div>'; return; }
+  if(state.view==='login'){ root.innerHTML = renderLogin(); attachLogin(); return; }
+  if(state.view==='admin'){ root.innerHTML = renderTopbar()+renderAdmin(); attachCommon(); attachAdmin(); return; }
+  const me = getStudent(state.currentUserId);
+  if(!me){ state.view='login'; renderInner(); return; }
+  let body='';
+  if(state.view==='browse') body = renderBrowse(me);
+  else if(state.view==='requests') body = renderRequests(me);
+  else if(state.view==='team') body = renderTeam(me);
+  root.innerHTML = renderTopbar(me) + renderTabs(me) + '<div class="app" style="padding-top:0">'+body+'</div>' + (state.profileModalId ? renderProfileModal(me) : '');
+  attachCommon();
+  if(state.view==='browse') attachBrowse(me);
+  if(state.view==='requests') attachRequests(me);
+  if(state.view==='team') attachTeam(me);
+  if(state.profileModalId) attachModal(me);
+}
+
+function renderLogin(){
+  return `<div class="center-box">
+    <div class="brand" style="align-items:center;margin-bottom:18px;">
+      <span class="eyebrow" style="color:var(--amber-deep)">AI & DS Department</span>
+      <h1 style="color:var(--navy)">Hackathon Team Formation</h1>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>Register number</label>
+        <input type="text" id="loginInput" placeholder="e.g. 2116241801001 or admin" value="${state.loginInput}">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Your phone number" value="${state.loginPassword}">
+      </div>
+      ${state.loginError?`<p style="color:var(--coral-deep);font-size:13px;margin-top:-6px">${state.loginError}</p>`:''}
+      <button class="btn btn-primary btn-block" id="loginBtn">Continue</button>
+      <p class="helptext" style="margin-top:12px">Students: password is your registered mobile number. Organizers: username <b>admin</b>.</p>
+    </div>
+  </div>`;
+}
+function attachLogin(){
+  const input = document.getElementById('loginInput');
+  const pwd = document.getElementById('loginPassword');
+  const go = ()=>{
+    const val = input.value.trim();
+    const pass = pwd.value.trim();
+    if(val.toLowerCase()==='admin'){
+      if(pass==='again'){ state.view='admin'; state.loginError=''; render(); }
+      else { state.loginError='Incorrect admin password.'; render(); }
+      return;
+    }
+    const s = getStudent(val);
+    if(!s){ state.loginError='Register number not found. Check and try again.'; render(); return; }
+    if(String(s.mobile).trim()!==pass){ state.loginError='Incorrect password.'; render(); return; }
+    state.currentUserId = s.id; state.view='browse'; state.loginError=''; state.loginPassword=''; render();
+  };
+  document.getElementById('loginBtn').onclick = go;
+  input.oninput = e=>{ state.loginInput = e.target.value; };
+  pwd.oninput = e=>{ state.loginPassword = e.target.value; };
+  input.onkeydown = e=>{ if(e.key==='Enter') go(); };
+  pwd.onkeydown = e=>{ if(e.key==='Enter') go(); };
+}
+
+function renderTopbar(me){
+  let statusHtml = '';
+  if(me){
+    const t = teamOf(me);
+    const label = t ? `On ${t.name} (${t.memberIds.length}/5)` : 'Available';
+    statusHtml = `<div class="user-chip"><span class="status">${me.name} · ${label}</span><button id="logoutBtn">Log out</button></div>`;
+  } else {
+    statusHtml = `<div class="user-chip"><button id="logoutBtn">Exit admin</button></div>`;
+  }
+  return `<div class="topbar"><div class="topbar-inner">
+    <div class="brand"><span class="eyebrow">AI & DS Department</span><h1>Hackathon Team Formation</h1></div>
+    ${statusHtml}
+  </div></div>`;
+}
+function attachCommon(){
+  const lb = document.getElementById('logoutBtn');
+  if(lb) lb.onclick = ()=>{ state.currentUserId=null; state.view='login'; state.loginInput=''; state.loginPassword=''; render(); };
+}
+
+function renderTabs(me){
+  const incomingPending = state.requests.filter(r=>r.toId===me.id && r.status==='pending').length;
+  const tabs = [['browse','Browse'],['requests','Requests'],['team','My team']];
+  return `<div class="app" style="padding-top:0"><div class="tabs">
+    ${tabs.map(([k,label])=>`<button class="tab ${state.view===k?'active':''}" data-tab="${k}">${label}${k==='requests'&&incomingPending?`<span class="badge-count">${incomingPending}</span>`:''}</button>`).join('')}
+  </div></div>`;
+}
+
+function matchesFilters(s, me){
+  const f = state.filters;
+  if(f.role.length && !f.role.includes(s.rolePref)) return false;
+  if(f.skill.length && !s.skills.some(k=>f.skill.includes(k))) return false;
+  if(f.aiTool.length && !s.aiTools.some(k=>f.aiTool.includes(k))) return false;
+  if(f.gender.length && !f.gender.includes(s.gender)) return false;
+  if(f.year.length && !f.year.includes(s.year)) return false;
+  if(f.hackathon.length){
+    const hasExp = s.hackathonCount>0;
+    const okHas = f.hackathon.includes('has') && hasExp;
+    const okNone = f.hackathon.includes('none') && !hasExp;
+    if(!okHas && !okNone) return false;
+  }
+  if(f.needsMyRole && s.rolePref!==me.rolePref) return false;
+  if(f.search){ const q=f.search.toLowerCase(); if(!s.name.toLowerCase().includes(q) && !s.id.includes(q)) return false; }
+  return true;
+}
+
+function normMsOptions(options){
+  return options.map(o=> typeof o==='string' ? {value:o,label:o} : o);
+}
+function renderMultiSelect(key, label, rawOptions){
+  const options = normMsOptions(rawOptions);
+  const selected = state.filters[key];
+  const summary = selected.length ? `${label} · ${selected.length}` : `Any ${label.toLowerCase()}`;
+  const open = state.openFilterDropdown===key;
+  return `<div class="ms-dropdown">
+    <button type="button" class="ms-trigger ${selected.length?'has-selection':''}" data-ms-toggle="${key}">${summary}<span class="chev">${open?'&#9650;':'&#9660;'}</span></button>
+    ${open?`<div class="ms-panel" data-ms-panel="${key}">
+      ${options.map(o=>`<label class="ms-option"><input type="checkbox" data-ms-key="${key}" value="${o.value}" ${selected.includes(o.value)?'checked':''}> ${o.label}</label>`).join('')}
+      <div class="ms-footer">
+        <button type="button" data-ms-clear="${key}">Clear</button>
+        <button type="button" data-ms-close="${key}">Done</button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+function renderBrowse(me){
+  const list = state.students.filter(s=>s.id!==me.id && !isFull(s) && matchesFilters(s, me));
+  const skillOptions = [...new Set(state.students.flatMap(s=>s.skills))].sort();
+  const aiOptions = [...new Set(state.students.flatMap(s=>s.aiTools))].sort();
+  const yearOptions = [...new Set(state.students.map(s=>s.year))].sort();
+  const f = state.filters;
+  return `
+  <div class="quick-row">
+    <button class="pill-toggle ${f.needsMyRole?'active':''}" id="needsMyRoleBtn">Needs my role (${me.rolePref})</button>
+    <button class="pill-toggle" id="clearFiltersBtn">Clear filters</button>
+  </div>
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Search name or reg no" value="${f.search}">
+    ${renderMultiSelect('role','Role', ROLES)}
+    ${renderMultiSelect('skill','Skill', skillOptions)}
+    ${renderMultiSelect('aiTool','AI tool', aiOptions)}
+    ${renderMultiSelect('gender','Gender', ['Female','Male'])}
+    ${renderMultiSelect('year','Year', yearOptions)}
+    ${renderMultiSelect('hackathon','Experience', [{value:'has',label:'Has hackathon exp.'},{value:'none',label:'No experience yet'}])}
+  </div>
+  <div class="result-count">${list.length} student${list.length===1?'':'s'} match</div>
+  <div class="grid">
+    ${list.map(s=>renderProfileCard(s, me)).join('') || '<div class="empty">No students match these filters.</div>'}
+  </div>`;
+}
+
+function renderProfileCard(s, me){
+  const t = teamOf(s);
+  const statusBadge = !t ? `<span class="status-badge status-available">Available</span>`
+    : t.memberIds.length>=5 ? `<span class="status-badge status-full">Full</span>`
+    : `<span class="status-badge status-team">${t.memberIds.length}/5 on a team</span>`;
+  const check = canRequest(me, s);
+  const pending = pendingBetween(me.id, s.id);
+  return `<div class="card pcard">
+    <div class="pcard-top">
+      <div><div class="pname">${s.name}</div><div class="preg">${s.id} · ${s.year}</div></div>
+      ${statusBadge}
+    </div>
+    <div><span class="tag tag-role">${s.rolePref}</span>${s.gender==='Female'?'<span class="tag">Female</span>':''}</div>
+    <div class="skills-line">${s.skills.slice(0,2).join(', ')} · ${s.hackathonCount} hackathon${s.hackathonCount===1?'':'s'}</div>
+    <div class="pcard-actions">
+      <button class="btn btn-outline btn-sm" data-view-profile="${s.id}">View profile</button>
+      <button class="btn btn-primary btn-sm" data-send-request="${s.id}" ${(!check.ok||pending)?'disabled':''} title="${pending?'Request pending':check.reason}">${pending?'Pending':'Send request'}</button>
+    </div>
+  </div>`;
+}
+
+function attachBrowse(me){
+  document.getElementById('needsMyRoleBtn').onclick=()=>{ state.filters.needsMyRole=!state.filters.needsMyRole; render(); };
+  document.getElementById('clearFiltersBtn').onclick=()=>{ state.filters={role:[],skill:[],aiTool:[],gender:[],year:[],hackathon:[],needsMyRole:false,search:''}; state.openFilterDropdown=null; render(); };
+  document.getElementById('searchInput').oninput=e=>{
+    state.filters.search=e.target.value;
+    clearTimeout(window.__searchDebounce);
+    window.__searchDebounce = setTimeout(render, 180);
+  };
+  document.querySelectorAll('[data-ms-toggle]').forEach(b=>b.onclick=(e)=>{
+    e.stopPropagation();
+    const key=b.dataset.msToggle;
+    state.openFilterDropdown = state.openFilterDropdown===key ? null : key;
+    render();
+  });
+  document.querySelectorAll('[data-ms-panel]').forEach(p=>p.onclick=(e)=>e.stopPropagation());
+  document.querySelectorAll('[data-ms-key]').forEach(cb=>cb.onclick=(e)=>{
+    e.stopPropagation();
+    const key=cb.dataset.msKey, val=cb.value;
+    const arr=state.filters[key];
+    const idx=arr.indexOf(val);
+    if(cb.checked){ if(idx<0) arr.push(val); } else if(idx>=0){ arr.splice(idx,1); }
+    render();
+  });
+  document.querySelectorAll('[data-ms-clear]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); state.filters[b.dataset.msClear]=[]; render(); });
+  document.querySelectorAll('[data-ms-close]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); state.openFilterDropdown=null; render(); });
+  document.querySelectorAll('[data-view-profile]').forEach(b=>b.onclick=()=>{ state.profileModalId=b.dataset.viewProfile; render(); });
+  document.querySelectorAll('[data-send-request]').forEach(b=>b.onclick=()=>sendRequest(b.dataset.sendRequest));
+  attachTabSwitch();
+}
+
+function attachTabSwitch(){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ state.view=b.dataset.tab; state.profileModalId=null; render(); });
+}
+
+function renderProfileModal(me){
+  const s = getStudent(state.profileModalId);
+  if(!s) return '';
+  const teammates = sameTeam(me,s);
+  const check = canRequest(me,s);
+  const pending = pendingBetween(me.id, s.id);
+  return `<div class="modal-bg" id="modalBg"><div class="modal">
+    <button class="modal-close" id="modalCloseBtn">&times;</button>
+    <h3>${s.name}</h3>
+    <div class="preg" style="margin-bottom:10px">${s.id} · ${s.year}</div>
+    <div class="detail-row"><span>Role preference</span><span>${s.rolePref}</span></div>
+    <div class="detail-row"><span>Skills</span><span>${s.skills.join(', ')}</span></div>
+    <div class="detail-row"><span>AI tools used</span><span>${s.aiTools.join(', ')}</span></div>
+    <div class="detail-row"><span>Hackathon experience</span><span>${s.hackathonCount} before</span></div>
+    <div class="detail-row"><span>Gender</span><span>${s.gender}</span></div>
+    ${teammates ? `<div class="detail-row"><span>Mobile</span><span>${s.mobile}</span></div><div class="detail-row"><span>College email</span><span>${s.email}</span></div>`
+      : `<div class="contact-lock">Contact details unlock once you're teammates</div>`}
+    ${s.id!==me.id ? `<button class="btn btn-primary btn-block" style="margin-top:14px" id="modalSendReq" ${(!check.ok||pending)?'disabled':''}>${pending?'Request pending':(check.ok?'Send request':check.reason)}</button>` : ''}
+  </div></div>`;
+}
+function attachModal(me){
+  document.getElementById('modalCloseBtn').onclick=()=>{ state.profileModalId=null; render(); };
+  document.getElementById('modalBg').onclick=e=>{ if(e.target.id==='modalBg'){ state.profileModalId=null; render(); } };
+  const btn = document.getElementById('modalSendReq');
+  if(btn) btn.onclick=()=>{ sendRequest(state.profileModalId); };
+}
+
+function renderRequests(me){
+  const incoming = state.requests.filter(r=>r.toId===me.id).sort((a,b)=>b.sentAt-a.sentAt);
+  const outgoing = state.requests.filter(r=>r.fromId===me.id).sort((a,b)=>b.sentAt-a.sentAt);
+  const renderList = (list, direction)=> list.length? list.map(r=>{
+    const other = getStudent(direction==='in'?r.fromId:r.toId);
+    if(!other) return '';
+    const remain = REQUEST_WINDOW_MS-(Date.now()-r.sentAt);
+    const timerClass = remain < 120000 ? '' : 'calm';
+    return `<div class="req-item">
+      <div>
+        <div class="req-who">${other.name} <span class="preg">${other.id}</span></div>
+        <div class="req-sub">${other.rolePref} · ${other.skills.slice(0,2).join(', ')}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        ${r.status==='pending'?`<span class="timer ${timerClass}">${fmtTimer(r.sentAt)}</span>`:`<span class="status-badge ${r.status==='accepted'?'status-available':'status-full'}">${r.status}</span>`}
+        <button class="btn btn-outline btn-sm" data-view-profile-r="${other.id}">View</button>
+        ${r.status==='pending' && direction==='in' ? `<button class="btn btn-success btn-sm" data-accept="${r.id}" ${state.processingId===r.id?'disabled':''}>${state.processingId===r.id?'Processing…':'Accept'}</button><button class="btn btn-danger btn-sm" data-decline="${r.id}" ${state.processingId===r.id?'disabled':''}>Decline</button>`:''}
+        ${r.status==='pending' && direction==='out' ? `<button class="btn btn-outline btn-sm" data-cancel="${r.id}">Cancel</button>`:''}
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Nothing here yet.</div>';
+  return `
+  <div class="quick-row">
+    <button class="pill-toggle ${state.reqTab==='incoming'?'active':''}" data-reqtab="incoming">Incoming (${incoming.filter(r=>r.status==='pending').length})</button>
+    <button class="pill-toggle ${state.reqTab==='outgoing'?'active':''}" data-reqtab="outgoing">Outgoing (${outgoing.filter(r=>r.status==='pending').length})</button>
+  </div>
+  <div class="card">${state.reqTab==='incoming' ? renderList(incoming,'in') : renderList(outgoing,'out')}</div>`;
+}
+function attachRequests(me){
+  document.querySelectorAll('[data-reqtab]').forEach(b=>b.onclick=()=>{ state.reqTab=b.dataset.reqtab; render(); });
+  document.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>acceptRequest(b.dataset.accept));
+  document.querySelectorAll('[data-decline]').forEach(b=>b.onclick=()=>declineRequest(b.dataset.decline));
+  document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelRequest(b.dataset.cancel));
+  document.querySelectorAll('[data-view-profile-r]').forEach(b=>b.onclick=()=>{ state.profileModalId=b.dataset.viewProfileR; render(); });
+  attachTabSwitch();
+}
+
+function renderTeam(me){
+  const t = teamOf(me);
+  if(!t){
+    return `<div class="card" style="text-align:center;padding:36px 16px">
+      <h3 style="margin-top:0">You haven't teamed up yet</h3>
+      <p style="color:var(--text-muted);font-size:14px">Browse students or check your requests to start building a team of 5.</p>
+      <button class="btn btn-primary" id="goBrowse">Browse students</button>
+    </div>`;
+  }
+  const members = t.memberIds.map(getStudent).filter(Boolean);
+  const hasFemale = teamHasFemale(t);
+  const locked = isLocked(t);
+  let banner = '';
+  if(!locked && members.length>=4 && !hasFemale){
+    banner = `<div class="banner banner-warn"><span>This team needs at least 1 female member before it can reach 5 — the last slot is restricted until then.</span></div>`;
+  } else if(locked){
+    banner = `<div class="banner banner-ok"><span>Team complete — 5/5 members, gender requirement met.</span></div>`;
+  }
+  return `
+  <div class="card">
+    <h3 style="margin-top:0">${t.name}</h3>
+    <div class="progress-track"><div class="progress-fill" style="width:${members.length/5*100}%"></div></div>
+    <div class="req-sub" style="margin-bottom:6px">${members.length}/5 members ${hasFemale?'· has a female member':''}</div>
+    ${banner}
+    ${members.map(m=>`<div class="member-row">
+      <div><div class="pname">${m.name} ${m.id===me.id?'(you)':''}</div><div class="preg">${m.id} · ${m.rolePref}</div></div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:var(--text-muted)">${m.mobile}<br>${m.email}</div>
+        ${m.id!==me.id?`<button class="btn btn-outline btn-sm" style="margin-top:6px" data-view-profile="${m.id}">View profile</button>`:''}
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+function attachTeam(me){
+  document.querySelectorAll('[data-view-profile]').forEach(b=>b.onclick=()=>{ state.profileModalId=b.dataset.viewProfile; render(); });
+  attachTabSwitch();
+  const gb = document.getElementById('goBrowse');
+  if(gb) gb.onclick=()=>{ state.view='browse'; render(); };
+}
+
+function computeStats(){
+  const total = state.students.length;
+  const matched = state.students.filter(s=>s.teamId).length;
+  const lockedTeams = state.teams.filter(isLocked).length;
+  return { total, matched, unmatched: total-matched, teams: state.teams.length, lockedTeams };
+}
+function renderAdmin(){
+  const stats = computeStats();
+  return `<div class="app" style="padding-top:0">
+    <h2>Organizer dashboard</h2>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="num">${stats.total}</div><div class="lab">Registered</div></div>
+      <div class="stat-box"><div class="num">${stats.matched}</div><div class="lab">On a team</div></div>
+      <div class="stat-box"><div class="num">${stats.unmatched}</div><div class="lab">Unmatched</div></div>
+      <div class="stat-box"><div class="num">${stats.teams}</div><div class="lab">Teams forming</div></div>
+      <div class="stat-box"><div class="num">${stats.lockedTeams}</div><div class="lab">Complete (5/5)</div></div>
+    </div>
+    <div class="section-title">Import roster from Google Sheet</div>
+    <div class="card">
+      <p class="helptext">Open your Google Sheet, click Share, and set access to "Anyone with the link" (Viewer) — otherwise the page can't read it. Then paste the sheet's URL below.</p>
+      <div class="field"><input type="text" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." value="${state.sheetUrl}"></div>
+      <button class="btn btn-primary" id="importSheetBtn">Fetch &amp; import from link</button>
+      <button class="btn btn-outline" id="resetBtn" style="margin-left:8px">Reset to demo data</button>
+      ${state.adminMsg?`<p class="helptext" style="margin-top:10px">${state.adminMsg}</p>`:''}
+    </div>
+    <div class="section-title">Or paste CSV manually</div>
+    <div class="card">
+      <p class="helptext">Fallback if the link above doesn't work on this network/browser. Export the Sheet as CSV (File &gt; Download &gt; CSV) and paste the contents, header row included. Recognized columns: Full Name, Register Number, Year of Study, Mobile Number, College Email, participated/how many hackathons, technologies, AI tools, role interested, and Gender if present.</p>
+      <div class="field"><textarea id="csvInput" placeholder="Timestamp,Full Name,Register Number,...">${state.adminCsv}</textarea></div>
+      <button class="btn btn-primary" id="importBtn">Import pasted CSV</button>
+    </div>
+    <div class="section-title">Teams so far</div>
+    <div class="card">
+      <button class="btn btn-primary btn-sm" id="downloadTeamsBtn" style="margin-bottom:14px">Download team list (CSV)</button>
+      ${state.teams.length? state.teams.map(t=>`<div class="member-row"><div><b>${t.name}</b><div class="preg">${t.memberIds.map(id=>getStudent(id)?.name).join(', ')}</div></div><span class="status-badge ${isLocked(t)?'status-available':'status-team'}">${t.memberIds.length}/5${isLocked(t)?' · complete':''}</span></div>`).join('') : '<div class="empty">No teams formed yet.</div>'}
+    </div>
+    <div class="section-title">Danger zone</div>
+    <div class="card">
+      <p class="helptext">Once the event is over and you've downloaded the team list, erase everything from the database — names, phone numbers, and all. This cannot be undone.</p>
+      <button class="btn btn-danger" id="eraseAllBtn">Erase all data</button>
+    </div>
+  </div>`;
+}
+function attachAdmin(){
+  document.getElementById('sheetUrlInput').oninput=e=>{ state.sheetUrl=e.target.value; };
+  document.getElementById('importSheetBtn').onclick=()=>importFromSheetLink(state.sheetUrl);
+  document.getElementById('csvInput').oninput=e=>{ state.adminCsv=e.target.value; };
+  document.getElementById('importBtn').onclick=()=>importCsv(state.adminCsv);
+  document.getElementById('resetBtn').onclick=()=>resetToDemoData();
+  document.getElementById('downloadTeamsBtn').onclick=()=>downloadTeamsCsv();
+  document.getElementById('eraseAllBtn').onclick=()=>eraseAllData();
+  const gb = document.getElementById('goBrowse');
+  if(gb) gb.onclick=()=>{ state.view='browse'; render(); };
+}
+
+let authInitDone = false;
+function initAuthThenLoad(){
+  onAuthStateChanged(auth, (user)=>{
+    if(user && !authInitDone){
+      authInitDone = true;
+      loadAll();
+    }
+  });
+  signInAnonymously(auth).catch(err=>{
+    console.error('Anonymous auth failed', err);
+    const b = document.getElementById('connBanner');
+    b.textContent = 'Could not connect securely — check your internet connection and reload.';
+    b.classList.add('show');
+  });
+}
+
+document.addEventListener('click', ()=>{
+  if(state.openFilterDropdown){ state.openFilterDropdown = null; render(); }
+});
+setInterval(()=>{ if(state.loaded){ render(); expireStaleIfNeeded(); } }, 1000);
+
+initAuthThenLoad();
+</script>
+</body>
+</html>
